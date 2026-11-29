@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atelier Vert — Démonstration paysagiste</title>
+
+    <meta name="robots" content="noindex">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: #f4f4ed;
+            color: #23372b;
+            font: 16px/1.6 system-ui, sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #936c21;
+            outline-offset: 3px
+        }
+
+        .wrap {
+            width: min(1080px, calc(100% - 36px));
+            margin: auto
+        }
+
+        .notice {
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            background: #293f32;
+            color: #fff
+        }
+
+        .notice a {
+            text-decoration: underline
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 25px 0
+        }
+
+        .brand {
+            font-weight: 850;
+            font-size: 23px;
+            letter-spacing: -1px
+        }
+
+        .brand span {
+            color: #718c5d
+        }
+
+        .links {
+            display: flex;
+            gap: 22px;
+            font-size: 14px
+        }
+
+        .btn {
+            display: inline-flex;
+            background: #294c36;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            align-items: center;
+            justify-content: center
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0 0 16px
+        }
+
+        h1 {
+            font: 500 clamp(43px, 6vw, 76px)/1.04 Georgia, serif;
+            letter-spacing: -.05em
+        }
+
+        h2 {
+            font: 500 clamp(32px, 4vw, 48px)/1.1 Georgia, serif;
+            letter-spacing: -.04em
+        }
+
+        p {
+            color: #506456
+        }
+
+        h3 {
+            font-size: 20px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+            padding: 45px 0 65px
+        }
+
+        .hero svg {
+            display: block;
+            width: 100%;
+            border-radius: 110px 110px 12px 12px;
+            background: #b9c9ae
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: .15em;
+            font-weight: 750;
+            color: #59744d;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 16px
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 450px
+        }
+
+        .strip {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            border-top: 1px solid #cbd5c5;
+            border-bottom: 1px solid #cbd5c5;
+            font-weight: 650;
+            font-size: 14px
+        }
+
+        .section {
+            padding: 65px 0;
+            border-bottom: 1px solid #cbd5c5
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px
+        }
+
+        .tile {
+            padding: 25px;
+            border: 1px solid #cdd8c8;
+            border-radius: 12px;
+            background: #fffdf6
+        }
+
+        .tile svg {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 15px;
+            color: #56714a
+        }
+
+        .tile p {
+            font-size: 14px
+        }
+
+        .gal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 25px
+        }
+
+        .gal figure {
+            margin: 0
+        }
+
+        .gal svg {
+            width: 100%;
+            display: block;
+            border-radius: 10px
+        }
+
+        .gal figcaption {
+            font-size: 13px;
+            color: #526758;
+            margin-top: 8px
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            margin: 10px 0 5px;
+            font-size: 14px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #bac9b4;
+            border-radius: 6px;
+            background: #fffdf8;
+            padding: 11px;
+            font: inherit;
+            color: #23372b
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical
+        }
+
+        form .btn {
+            margin-top: 15px
+        }
+
+        .status {
+            margin-top: 12px;
+            font-weight: 650;
+            color: #335d38
+        }
+
+        .footer {
+            padding: 24px 0;
+            color: #526758;
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between
+        }
+
+        @media(max-width:730px) {
+
+            .hero,
+            .formgrid,
+            .grid,
+            .gal {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                gap: 20px;
+                padding: 25px 0 45px
+            }
+
+            .links {
+                display: none
+            }
+
+            header .btn {
+                font-size: 12px;
+                padding: 9px 12px
+            }
+
+            .section {
+                padding: 45px 0
+            }
+
+            .hero svg {
+                max-height: 400px
+            }
+
+            .strip {
+                justify-content: flex-start
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="notice">Entreprise fictive · Démonstration sans collecte ni vente · <a href="index.html">Retour à
+            Nexoria Digital</a></div>
+    <header class="wrap"><a class="brand" href="#accueil">ATELIER<span> VERT.</span></a>
+        <nav class="links" aria-label="Navigation"><a href="#services">Prestations</a><a href="#galerie">Galerie</a><a
+                href="#contact">Contact</a></nav><a class="btn" href="#contact">Devis démo</a>
+    </header>
+    <main class="wrap" id="accueil">
+        <section class="hero">
+            <div><span class="eyebrow">Concept de paysagiste</span>
+                <h1>Un jardin qui vous ressemble.</h1>
+                <p>Imaginez un extérieur agréable, pensé pour votre quotidien. De la création à l'entretien, découvrez
+                    un exemple de site pour une entreprise paysagiste.</p><a class="btn" href="#contact">Demander un
+                    devis ↗</a>
+            </div><svg viewBox="0 0 490 440" role="img" aria-label="Illustration originale de jardin arboré et d'allée">
+                <rect width="490" height="440" fill="#b7c8aa" />
+                <circle cx="370" cy="100" r="53" fill="#f6e4aa" />
+                <path d="M0 290Q150 112 310 267T490 215V440H0Z" fill="#8ba47d" />
+                <path d="M0 350Q190 230 490 312V440H0Z" fill="#567953" />
+                <path d="M0 390Q180 300 490 368V440H0Z" fill="#426847" />
+                <path d="M125 356V115M125 245l-73-76m73 53 73-84" fill="none" stroke="#304e35" stroke-width="12"
+                    stroke-linecap="round" />
+                <circle cx="125" cy="100" r="71" fill="#608153" />
+                <circle cx="49" cy="166" r="50" fill="#57764c" />
+                <circle cx="201" cy="143" r="53" fill="#70945d" />
+                <path d="M175 440q57-40 83-100h26q3 52 89 100" fill="#e4cfaa" />
+                <g fill="#d9c49b">
+                    <circle cx="35" cy="353" r="7" />
+                    <circle cx="70" cy="369" r="7" />
+                    <circle cx="417" cy="359" r="8" />
+                    <circle cx="442" cy="373" r="7" />
+                </g>
+            </svg>
+        </section>
+        <div class="strip"><span>Création sur mesure</span><span>Entretien des jardins</span><span>Conseils
+                d'aménagement</span></div>
+        <section class="section" id="services"><span class="eyebrow">Nos prestations fictives</span>
+            <h2>Donnez vie à vos extérieurs.</h2>
+            <div class="grid">
+                <article class="tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M24 42V16m0 14C7 30 5 13 5 13s19-1 19 17Zm0-7C40 23 43 6 43 6S24 6 24 23Z" />
+                    </svg>
+                    <h3>Création de jardins</h3>
+                    <p>Composition des espaces, choix des végétaux et création d'un jardin adapté au lieu.</p>
+                </article>
+                <article class="tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 40h32M15 40V26m9 14V8m9 32V20M10 26l5-8 5 8M18 17l6-9 6 9M27 21l6-9 6 9" />
+                    </svg>
+                    <h3>Entretien</h3>
+                    <p>Tonte, taille et entretien saisonnier pour conserver un extérieur soigné.</p>
+                </article>
+                <article class="tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="7" y="7" width="34" height="34" rx="4" />
+                        <path d="M15 32l10-17 8 8m-21 4h6m11 5h7" />
+                    </svg>
+                    <h3>Aménagement</h3>
+                    <p>Allées, plantations et espaces de détente pensés pour le quotidien.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="galerie"><span class="eyebrow">Galerie de concepts</span>
+            <h2>Deux idées d'aménagement.</h2>
+            <p>Illustrations de démonstration, et non photographies de chantiers réels.</p>
+            <div class="gal">
+                <figure><svg viewBox="0 0 400 230" role="img" aria-label="Concept de jardin contemporain">
+                        <rect width="400" height="230" fill="#c8d3b9" />
+                        <path d="M0 115h400v115H0z" fill="#8ba57a" />
+                        <rect x="140" y="127" width="168" height="81" rx="3" fill="#ddc9a7" />
+                        <path d="M153 138h142m-142 16h142m-142 16h142m-142 16h142" stroke="#b69b76" />
+                        <rect x="189" y="145" width="62" height="26" rx="8" fill="#f5f0e2" />
+                        <circle cx="68" cy="107" r="48" fill="#587a52" />
+                        <circle cx="350" cy="114" r="44" fill="#496b48" />
+                        <path d="M0 215h400" stroke="#416343" stroke-width="14" />
+                    </svg>
+                    <figcaption>Concept A — Terrasse et jardin contemporain.</figcaption>
+                </figure>
+                <figure><svg viewBox="0 0 400 230" role="img" aria-label="Concept de jardin naturel">
+                        <rect width="400" height="230" fill="#dce4c9" />
+                        <circle cx="312" cy="55" r="35" fill="#e9c987" />
+                        <path d="M0 145Q70 83 180 135T400 110V230H0Z" fill="#9cb48a" />
+                        <path d="M0 195Q70 115 400 168V230H0Z" fill="#6b8d5c" />
+                        <path d="M140 230q60-43 75-83h18q4 45 64 83" fill="#e7d4b0" />
+                        <g fill="#4c774c">
+                            <circle cx="55" cy="130" r="43" />
+                            <circle cx="92" cy="150" r="30" />
+                            <circle cx="349" cy="143" r="42" />
+                        </g>
+                        <g fill="#e5c181">
+                            <circle cx="50" cy="194" r="8" />
+                            <circle cx="75" cy="205" r="6" />
+                            <circle cx="325" cy="193" r="7" />
+                            <circle cx="355" cy="201" r="7" />
+                        </g>
+                    </svg>
+                    <figcaption>Concept B — Jardin naturel et chemin paysager.</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="section formgrid" id="contact">
+            <div><span class="eyebrow">Demande de devis — Simulation</span>
+                <h2>Imaginons votre prochain jardin.</h2>
+                <p>Ce formulaire sert à présenter le fonctionnement d'un futur site client. Saisissez des exemples
+                    inventés uniquement. Aucune donnée n'est transmise ni enregistrée.</p>
+            </div>
+            <form id="quote"><label for="name">Nom fictif</label><input id="name" required
+                    placeholder="Camille Exemple"><label for="kind">Prestation</label><select id="kind" required>
+                    <option value="">Sélectionner</option>
+                    <option>Création de jardin</option>
+                    <option>Entretien</option>
+                    <option>Aménagement extérieur</option>
+                </select><label for="details">Votre projet fictif</label><textarea id="details" required
+                    placeholder="Ex. Aménager une terrasse de 20 m²"></textarea><button class="btn"
+                    type="submit">Simuler la demande</button>
+                <div class="status" id="status" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+    <footer class="wrap footer"><span>Atelier Vert — Entreprise entièrement fictive.</span><a href="index.html">Site
+            concept par Nexoria Digital ↗</a></footer>
+    <script>document.getElementById('quote').addEventListener('submit', function (e) {e.preventDefault(); document.getElementById('status').textContent = 'Simulation réussie : la demande serait prête à être transmise après connexion à un vrai service. Rien n’a été envoyé.'; this.reset();});</script>
+</body>
+
+</html>
